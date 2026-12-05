@@ -1,0 +1,16 @@
+{
+  "name": "Pikachu Classic - Nối Hình",
+  "short_name": "Pikachu",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6e8bd",
+  "theme_color": "#f6d879",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
