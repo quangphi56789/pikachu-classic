@@ -1,8 +1,16 @@
 {
-  "name": "Pikachu Classic 12x16",
+  "name": "Pikachu Classic",
   "short_name": "Pikachu",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#f6e8bd",
-  "theme_color": "#f6d879"
+  "background_color": "#102b53",
+  "theme_color": "#173b72",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

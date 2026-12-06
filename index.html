@@ -1,102 +1,36 @@
 <!doctype html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#f6d879">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Pikachu">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Pikachu Classic 12×16</title>
+<html lang="vi"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#173b72"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<title>Pikachu Classic</title>
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--tile-gap:2px}
-body{margin:0;background:#f6e8bd;color:#503a25;font-family:system-ui,-apple-system,sans-serif;text-align:center;padding-bottom:env(safe-area-inset-bottom)}
-.wrap{width:min(100%,980px);margin:auto;padding:7px 8px 18px}
-h1{font:bold 30px Georgia,serif;color:#a43e2d;margin:2px 0}
-.sub{font-size:10px;letter-spacing:2px;font-weight:800}
-.stats,.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:7px 0}
-.stats div{background:#fff8df;border:2px solid #d8b777;border-radius:9px;padding:4px 2px}
-.stats b{display:block;font-size:18px;line-height:1.2;color:#9b482f;font-variant-numeric:tabular-nums}
-.stats span{font-size:9px;font-weight:800}
-.tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:7px 0}
-button{border:2px solid #9d6d3a;border-radius:8px;background:linear-gradient(#fff2c8,#f2d58f);color:#55391e;font-weight:800;padding:8px 2px;font-size:11px;touch-action:manipulation}
-#msg{min-height:21px;font-size:12px;font-weight:800;color:#9b482f;margin:3px 0}
-.shell{background:#c59a5d;border:4px solid #8b5b32;border-radius:10px;padding:4px;box-shadow:inset 0 0 0 2px #e8c58c}
-#board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:var(--tile-gap);width:100%;}
-.tile{aspect-ratio:1;min-width:0;min-height:0;padding:0;border:1px solid #d2a75d;border-radius:4px;background:#fff0bd;display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:inset 0 1px 1px #fff9dc}
-.tile img{width:100%;height:100%;object-fit:contain;pointer-events:none}
-.tile.sel{background:#ffd45e;border:2px solid #c63e2f;transform:scale(.94)}
-.tile.hint{outline:2px solid #e84d36;outline-offset:-2px;animation:pulse .7s infinite alternate}
-.tile.empty{visibility:hidden;pointer-events:none}
-@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.25)}}
-.save{font-size:10px;color:#66794d;margin-top:6px}
-.overlay{position:fixed;inset:0;background:#3c2b1dcc;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
-.dialog{background:#fff4cf;border:4px solid #a66f3a;border-radius:16px;padding:18px;max-width:340px;width:100%;box-shadow:0 8px 28px #24170b66}
-.dialog h2{margin:0 0 8px;color:#9b482f}.dialog p{font-size:14px}.dialog button{width:100%;margin-top:8px;padding:11px}
-@media(min-width:700px){.wrap{padding:12px 18px 24px}h1{font-size:36px}.tile{border-radius:6px}#board{gap:3px}.stats b{font-size:21px}.tools button{font-size:13px;padding:10px}}
-@media(max-height:650px) and (orientation:landscape){.wrap{width:min(100%,900px);padding-top:3px}.sub{font-size:9px}h1{font-size:23px}.stats,.tools{margin:4px 0}.stats div{padding:2px}.stats b{font-size:15px}.tools button{padding:5px;font-size:10px}#msg{min-height:16px;font-size:10px}.shell{padding:3px}}
-</style>
-</head>
-<body>
-<main class="wrap">
-  <div class="sub">CLASSIC MATCH PUZZLE</div>
-  <h1>PIKACHU</h1>
-  <div class="sub">NỐI HÌNH CỔ ĐIỂN · BÀN 12 × 16</div>
-  <div class="stats">
-    <div><b id="lv">1</b><span>MÀN</span></div>
-    <div><b id="tm">05:00</b><span>THỜI GIAN</span></div>
-    <div><b id="sc">0</b><span>ĐIỂM</span></div>
-  </div>
-  <div class="tools">
-    <button id="hint">💡 Gợi ý</button>
-    <button id="mix">🔀 Đảo hình</button>
-    <button id="pause">⏸ Dừng</button>
-    <button id="reset">↻ Chơi lại</button>
-  </div>
-  <div id="msg">Chọn hai Pokémon giống nhau để nối!</div>
-  <div class="shell"><div id="board" aria-label="Bàn chơi 12 hàng 16 cột"></div></div>
-  <div class="save">✓ Tự động lưu màn chơi, điểm và thời gian trên thiết bị này</div>
-</main>
-<div class="overlay" id="ov"><div class="dialog"><h2 id="dt">Tạm dừng</h2><p id="dp">Tiến trình đã được lưu.</p><button id="da">Tiếp tục</button></div></div>
+*{box-sizing:border-box}body{margin:0;padding:10px;background:radial-gradient(circle at top,#2b6096,#102448 72%);color:#fff;font-family:system-ui,-apple-system,sans-serif}
+main{max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:clamp(22px,5vw,32px);color:#ffe27a;margin:5px 0}.stats,.actions{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#173b72;border:1px solid #6da5d5;border-radius:10px;padding:7px 9px;font-weight:700}button{border:0;border-radius:9px;padding:9px 12px;font-weight:800;background:#ffd34e;color:#27354a}.actions{margin:12px 0}#msg{text-align:center;min-height:25px;color:#fff1b5;font-weight:700}.wrap{background:#0b2143;border:2px solid #6da5d5;border-radius:12px;padding:5px;overflow-x:auto}#board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;min-width:310px}.tile{aspect-ratio:1;background:#f8f2dc;border:1px solid #b9a66f;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:1px;min-width:0}.tile img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.selected{outline:3px solid #ffb900;z-index:2}.hint{outline:3px solid #42e7ff}.gone{animation:pop .2s forwards}@keyframes pop{to{opacity:0;transform:scale(.2) rotate(12deg)}}#fx{position:fixed;inset:0;pointer-events:none}footer{text-align:center;font-size:12px;opacity:.8;margin:10px}
+</style></head><body><main>
+<div class="head"><h1>⚡ Pikachu Classic</h1><div class="stats"><div class="pill">Màn: <span id="lv">1</span></div><div class="pill">Điểm: <span id="sc">0</span></div><div class="pill">Lượt cứu: <span id="life">5</span></div></div></div>
+<div class="actions"><button id="hint">💡 Gợi ý</button><button id="restart">↻ Chơi lại từ màn 1</button></div>
+<div id="msg">Chọn hai hình giống nhau có thể nối bằng tối đa 2 góc nhé!</div>
+<div class="wrap"><div id="board"></div></div><footer>16 cột × 9 hàng · Tự lưu tiến trình · Có thể chơi offline sau khi hình đã được tải và lưu bộ nhớ đệm</footer>
+</main><canvas id="fx"></canvas>
 <script>
-'use strict';
-const BASE='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/';
-// Nhiều Pokémon thuộc các thế hệ đầu, dùng sprite pixel cổ điển.
-const IDS=Array.from({length:151},(_,i)=>i+1);
-const KEY='pikachuSaveV4',OLD_KEY='pikachuSaveV3';
-const R=12,C=16,TOTAL=R*C;
-let g=[],level=1,score=0,time=300,sel=null,paused=false,tick=null;
-const $=id=>document.getElementById(id),board=$('board');
-function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function clock(){ $('lv').textContent=level;$('sc').textContent=score.toLocaleString('vi-VN');$('tm').textContent=String(Math.floor(time/60)).padStart(2,'0')+':'+String(time%60).padStart(2,'0') }
-function save(){try{localStorage.setItem(KEY,JSON.stringify({version:4,R,C,g,level,score,time}))}catch(e){$('msg').textContent='Không thể lưu tự động — bộ nhớ trình duyệt có thể đã đầy.'}}
-function validSave(s){return s&&s.R===R&&s.C===C&&Array.isArray(s.g)&&s.g.length===TOTAL&&Number.isFinite(s.level)&&Number.isFinite(s.score)&&Number.isFinite(s.time)}
-function restore(){try{let s=JSON.parse(localStorage.getItem(KEY));if(validSave(s)){g=s.g;level=s.level;score=s.score;time=s.time;draw();clock();$('msg').textContent='Đã khôi phục màn '+level+' — chơi tiếp nhé!';return true}
-// Nếu đang nâng cấp từ bản cũ, giữ điểm và màn nhưng tạo bàn mới đúng kích thước.
-let old=JSON.parse(localStorage.getItem(OLD_KEY));if(old&&Number.isFinite(old.level)){level=Math.max(1,old.level);score=Math.max(0,old.score||0);time=300;makeBoard();draw();clock();save();$('msg').textContent='Đã chuyển điểm và màn từ phiên bản cũ sang bàn 12 × 16.';return true}
-}catch(e){}return false}
-function makeBoard(){let pool=shuffle(IDS).slice(0,96);let vals=[];for(let id of pool)vals.push(id,id);g=shuffle(vals);sel=null}
-function startTimer(){clearInterval(tick);tick=setInterval(()=>{if(!paused){time=Math.max(0,time-1);clock();save();if(time===0){clearInterval(tick);dialog('Hết giờ!','Điểm của bạn: '+score.toLocaleString('vi-VN'),'Chơi lại',()=>newGame(false))}}},1000)}
-function newGame(next){clearInterval(tick);if(next)level++;else{level=1;score=0}time=Math.max(150,300-(level-1)*8);makeBoard();paused=false;draw();clock();save();$('ov').style.display='none';$('pause').textContent='⏸ Dừng';$('msg').textContent='Chọn hai Pokémon giống nhau để nối!';startTimer();if(!any())mix(false)}
-function draw(){board.style.gridTemplateColumns=`repeat(${C},minmax(0,1fr))`;board.innerHTML='';const frag=document.createDocumentFragment();g.forEach((id,i)=>{let b=document.createElement('button');b.type='button';b.className='tile'+(!id?' empty':'');b.setAttribute('aria-label',id?'Pokémon ô '+(i+1):'Ô trống');b.onclick=()=>tap(i);if(id){let im=document.createElement('img');im.src=BASE+id+'.png';im.alt='';im.loading='lazy';im.decoding='async';b.appendChild(im)}frag.appendChild(b)});board.appendChild(frag)}
-function can(a,b){let r1=Math.floor(a/C)+1,c1=a%C+1,r2=Math.floor(b/C)+1,c2=b%C+1;let m=Array.from({length:R+2},()=>Array(C+2).fill(0));for(let r=1;r<=R;r++)for(let c=1;c<=C;c++)m[r][c]=g[(r-1)*C+c-1];
-function line(x,y,u,v){if(x!==u&&y!==v)return false;if(x===u){for(let j=Math.min(y,v)+1;j<Math.max(y,v);j++)if(m[x][j])return false}else{for(let j=Math.min(x,u)+1;j<Math.max(x,u);j++)if(m[j][y])return false}return true}
-if(line(r1,c1,r2,c2))return true;
-for(let [x,y] of [[r1,c2],[r2,c1]])if(!m[x][y]&&line(r1,c1,x,y)&&line(x,y,r2,c2))return true;
-for(let [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){let x=r1+dx,y=c1+dy,n=0;while(x>=0&&x<=R+1&&y>=0&&y<=C+1&&!m[x][y]&&n++<R+C){if(line(x,y,r2,c2))return true;x+=dx;y+=dy}}
-return false}
-function any(){for(let i=0;i<TOTAL;i++)if(g[i])for(let j=i+1;j<TOTAL;j++)if(g[i]===g[j]&&can(i,j))return[i,j];return null}
-function tap(i){if(paused||!g[i])return;document.querySelectorAll('.tile.sel,.tile.hint').forEach(x=>x.classList.remove('sel','hint'));if(sel===null){sel=i;board.children[i].classList.add('sel');return}let a=sel;sel=null;if(a!==i&&g[a]===g[i]&&can(a,i)){g[a]=g[i]=0;score+=10;draw();clock();save();$('msg').textContent='Chính xác! +10 điểm';if(g.every(x=>!x)){clearInterval(tick);dialog('Hoàn thành!','Bạn đã qua màn '+level+'!','Màn tiếp theo',()=>newGame(true))}else if(!any()){mix(false);$('msg').textContent='Không còn đường nối — đã tự đảo hình.'}}else{if(a!==i&&g[a]===g[i])$('msg').textContent='Hai hình giống nhau nhưng đường nối bị chặn!';else $('msg').textContent='Chọn hai Pokémon giống nhau nhé!';if(g[a])board.children[a].classList.add('sel')}}
-function mix(show=true){let filled=shuffle(g.filter(Boolean));g=filled.concat(Array(TOTAL-filled.length).fill(0));sel=null;draw();save();if(show)$('msg').textContent='Đã đảo hình.'}
-function dialog(t,p,a,fn){paused=true;save();$('dt').textContent=t;$('dp').textContent=p;$('da').textContent=a;$('da').onclick=()=>{$('ov').style.display='none';fn()};$('ov').style.display='flex'}
-$('hint').onclick=()=>{if(paused)return;let p=any();if(p){p.forEach(i=>board.children[i].classList.add('hint'));$('msg').textContent='Thử nối hai hình có viền đỏ!'}else mix()};
-$('mix').onclick=()=>{if(!paused)mix()};
-$('reset').onclick=()=>dialog('Chơi lại từ đầu?','Màn và điểm hiện tại sẽ được đặt lại.','Chơi lại',()=>newGame(false));
-$('pause').onclick=()=>{if(paused){paused=false;$('pause').textContent='⏸ Dừng';$('ov').style.display='none'}else{$('pause').textContent='▶ Chơi';dialog('Tạm dừng','Tiến trình đã tự lưu.','Tiếp tục',()=>{paused=false;$('pause').textContent='⏸ Dừng'})}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});window.addEventListener('pagehide',save);
-if(!restore())newGame(false);else startTimer();
-if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-</script>
-</body></html>
+const IDS=[1,4,7,10,13,16,19,21,25,27,29,32,35,37,39,41,43,46,48,50,52,54,56,58,60,63,66,69,72,74,77,79,81,83,84,86,88,90,92,95,98,100,102,104,109,111,113,116,118,120,122,123,127,129,133,137,140,143,147,150,152,155,158,163,165,172,175,179,183,187,190,196];
+const R=9,C=16,KEY='pikachu-classic-save-v5';let board=[],level=1,score=0,lives=5,sel=-1,busy=false;
+const $=x=>document.getElementById(x),el=$('board'),sprite=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({board,level,score,lives}))}catch(e){}}
+function newBoard(){let a=[];for(let i=0;i<72;i++)a.push(IDS[i%IDS.length],IDS[i%IDS.length]);board=shuffle(a);ensure();save();render()}
+function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.board?.length===144){({board,level,score,lives}=s);return true}}catch(e){}return false}
+function render(){el.innerHTML='';board.forEach((id,i)=>{let b=document.createElement('button');b.className='tile'+(i===sel?' selected':'');if(id){let im=document.createElement('img');im.src=sprite(id);im.alt='';b.append(im)}b.onclick=()=>pick(i);el.append(b)});$('lv').textContent=level;$('sc').textContent=score;$('life').textContent=lives}
+function rc(i){return [Math.floor(i/C)+1,i%C+1]}
+function findPath(a,b){if(a===b||!board[a]||!board[b]||board[a]!==board[b])return null;let [r1,c1]=rc(a),[r2,c2]=rc(b),g=Array.from({length:R+2},()=>Array(C+2).fill(0));for(let r=1;r<=R;r++)for(let c=1;c<=C;c++)g[r][c]=board[(r-1)*C+c-1]?1:0;g[r1][c1]=g[r2][c2]=0;let q=[[r1,c1,-1,0,[[r1,c1]]]],seen={};while(q.length){let [r,c,d,t,p]=q.shift();if(r===r2&&c===c2)return p;for(let k=0;k<4;k++){let nr=r+[1,-1,0,0][k],nc=c+[0,0,1,-1][k],nt=t+(d!==-1&&d!==k);if(nt>2||nr<0||nr>R+1||nc<0||nc>C+1||g[nr][nc])continue;let key=`${nr},${nc},${k}`;if(seen[key]<=nt)continue;seen[key]=nt;q.push([nr,nc,k,nt,p.concat([[nr,nc]])])}}return null}
+function move(){for(let i=0;i<144;i++)if(board[i])for(let j=i+1;j<144;j++)if(board[j]&&findPath(i,j))return [i,j];return null}
+function ensure(){if(board.some(Boolean)&&!move()){let a=shuffle(board.filter(Boolean));board=Array(144).fill(0);a.forEach((v,i)=>board[i]=v);ensure()}}
+function pathEffect(p){let cv=$('fx'),ctx=cv.getContext('2d'),d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.scale(d,d);let r=el.getBoundingClientRect();ctx.strokeStyle='#ffbf16';ctx.lineWidth=4;ctx.shadowColor='#fff';ctx.shadowBlur=8;ctx.beginPath();p.forEach(([y,x],i)=>{let px=r.left+(x-.5)*r.width/C,py=r.top+(y-.5)*r.height/R;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();setTimeout(()=>ctx.clearRect(0,0,innerWidth,innerHeight),250)}
+function pick(i){if(busy||!board[i])return;if(sel<0){sel=i;render();return}if(sel===i){sel=-1;render();return}let a=sel,p=findPath(a,i);if(!p){sel=i;render();$('msg').textContent='Chưa nối được hai hình này, bạn thử cặp khác nhé!';return}busy=true;pathEffect(p);el.children[a].classList.add('gone');el.children[i].classList.add('gone');setTimeout(()=>{board[a]=board[i]=0;score+=10;sel=-1;busy=false;if(board.every(x=>!x)){level++;lives+=2;$('msg').textContent='🎉 Qua màn! Bạn được cộng 2 lượt cứu trợ.';newBoard();return}if(!move()){if(lives<=0){busy=true;$('msg').textContent='Bạn đã thua! Nhấn Chơi lại để bắt đầu từ màn 1.';save();return}lives--;ensure();$('msg').textContent='🔀 Không còn cặp nối được: đã tự xáo trộn và trừ 1 lượt cứu trợ.'}else $('msg').textContent='Nối thành công!';save();render();},230)}
+function stuck(){if(lives<=0){busy=true;$('msg').textContent='Bạn đã thua! Nhấn Chơi lại để bắt đầu từ màn 1.';save();return}lives--;let a=shuffle(board.filter(Boolean));board=Array(144).fill(0);a.forEach((v,i)=>board[i]=v);ensure();save();render();$('msg').textContent='🔀 Không còn cặp nối được: đã tự xáo trộn và trừ 1 lượt cứu trợ.'}
+function restart(){busy=false;level=1;score=0;lives=5;sel=-1;newBoard();$('msg').textContent='Bắt đầu lại từ màn 1!'}
+$('hint').onclick=()=>{let p=move();if(!p)return;render();p.forEach(i=>el.children[i].classList.add('hint'));setTimeout(()=>p.forEach(i=>el.children[i]?.classList.remove('hint')),900)};
+$('restart').onclick=restart;
+if(!load())newBoard();else{render();if(!move())stuck()}
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>

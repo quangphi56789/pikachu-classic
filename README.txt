@@ -1,16 +1,13 @@
-PIKACHU CLASSIC 12 x 16
+PIKACHU CLASSIC — GÓI SAO LƯU
 
-Ban nang cap co ban choi 12 hang x 16 cot (192 o / 96 cap Pokemon).
-- Tu dong luu man, diem va thoi gian tren cung thiet bi/trinh duyet.
-- Neu da co ban cu voi save V3, game se giu man va diem, sau do tao ban 12x16 moi.
-- Sprite Pokemon duoc tai tu PokeAPI sprites; can ket noi mang lan dau de tai hinh.
-- Service worker cache cac sprite da tai de ho tro mo lai khi offline.
+Cập nhật lên repository GitHub Pages hiện tại:
+1. Giải nén ZIP.
+2. Mở repository pikachu-classic trên GitHub.
+3. Add file > Upload files, tải lên index.html, manifest.json, sw.js, icon.svg.
+4. Commit changes. Giữ nguyên tên repository để link chơi không đổi.
 
-CAP NHAT GITHUB PAGES:
-1. Mo repository pikachu-classic tren GitHub.
-2. Chon Add file > Upload files.
-3. Giai nen ZIP nay tren may tinh, keo 4 file index.html, sw.js, manifest.json, icon.svg vao trang Upload.
-4. Commit changes de ghi de file cu.
-5. Mo lai trang game. Neu van thay ban cu, dong tab/app va mo lai; co the can refresh trang mot lan de service worker cap nhat.
+Game web/PWA, không phải file IPA cài trực tiếp. Hãy mở qua HTTPS GitHub Pages, không mở index.html trực tiếp trong Files.
 
-Day la game fan-made, khong phai san pham chinh thuc cua Pokemon/Nintendo.
+Lưu ý quan trọng về offline: game tải ảnh Pokémon từ máy chủ ảnh bên ngoài ở lần đầu. Cần mở game khi có mạng và chờ tải đủ ảnh; service worker sẽ lưu những ảnh đã tải. Chưa thể bảo đảm toàn bộ hình đã có sẵn offline ngay khi mới mở lần đầu. iOS có thể xóa cache website khi người dùng xóa dữ liệu hoặc hệ thống thu hồi dung lượng. Tiến trình được lưu trên thiết bị bằng localStorage.
+
+Quy tắc: 16 cột x 9 hàng; 5 lượt cứu trợ; tự xáo trộn khi hết nước đi và trừ 1 lượt; qua màn +2 lượt; thua thì chơi lại màn 1. Icon mới là linh vật điện vàng thiết kế riêng.
