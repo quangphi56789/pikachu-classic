@@ -1,13 +1,18 @@
-PIKACHU CLASSIC — GÓI SAO LƯU
+PIKACHU CLASSIC — BẢN 12 CỘT × 9 HÀNG
 
-Cập nhật lên repository GitHub Pages hiện tại:
-1. Giải nén ZIP.
+Cài/cập nhật trên GitHub Pages:
+1. Giải nén ZIP trên máy tính.
 2. Mở repository pikachu-classic trên GitHub.
-3. Add file > Upload files, tải lên index.html, manifest.json, sw.js, icon.svg.
-4. Commit changes. Giữ nguyên tên repository để link chơi không đổi.
+3. Chọn Add file → Upload files.
+4. Tải lên các file bên trong thư mục (index.html, manifest.json, icon.svg, sw.js, README.txt), không tải nguyên file ZIP.
+5. Chọn Commit changes. Đường dẫn GitHub Pages cũ vẫn giữ nguyên.
 
-Game web/PWA, không phải file IPA cài trực tiếp. Hãy mở qua HTTPS GitHub Pages, không mở index.html trực tiếp trong Files.
+Bàn chơi: 12 cột × 9 hàng (108 ô), hình Pokémon tải từ PokeAPI.
+Cách chơi: nối hai hình giống nhau với tối đa 2 góc rẽ. Ghép đúng không mất lượt cứu. Khi không còn nước đi, game tự xáo trộn và trừ 1 lượt cứu. Bắt đầu có 5 lượt; qua màn được +2. Chơi lại luôn về màn 1. Tiến trình được lưu trên thiết bị.
 
-Lưu ý quan trọng về offline: game tải ảnh Pokémon từ máy chủ ảnh bên ngoài ở lần đầu. Cần mở game khi có mạng và chờ tải đủ ảnh; service worker sẽ lưu những ảnh đã tải. Chưa thể bảo đảm toàn bộ hình đã có sẵn offline ngay khi mới mở lần đầu. iOS có thể xóa cache website khi người dùng xóa dữ liệu hoặc hệ thống thu hồi dung lượng. Tiến trình được lưu trên thiết bị bằng localStorage.
-
-Quy tắc: 16 cột x 9 hàng; 5 lượt cứu trợ; tự xáo trộn khi hết nước đi và trừ 1 lượt; qua màn +2 lượt; thua thì chơi lại màn 1. Icon mới là linh vật điện vàng thiết kế riêng.
+LƯU Ý OFFLINE:
+- Mở game khi có mạng và đợi hình Pokémon tải xong trước khi thử chế độ máy bay.
+- Hình được tải từ raw.githubusercontent.com và lưu cache khi trình duyệt cho phép. Bản này không nhúng sẵn toàn bộ hình vào ZIP.
+- iOS có thể tự dọn cache; vì vậy không thể bảo đảm hoạt động offline vĩnh viễn nếu dữ liệu bị hệ thống xóa.
+- GitHub Pages cần HTTPS để PWA/service worker hoạt động. ZIP là mã nguồn để đăng web, không phải file IPA.
+- Xóa dữ liệu website có thể làm mất tiến trình đã lưu.

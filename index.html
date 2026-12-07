@@ -1,36 +1,44 @@
 <!doctype html>
-<html lang="vi"><head>
+<html lang="vi">
+<head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#173b72"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg">
+<meta name="theme-color" content="#172554"><link rel="manifest" href="manifest.json">
 <title>Pikachu Classic</title>
 <style>
-*{box-sizing:border-box}body{margin:0;padding:10px;background:radial-gradient(circle at top,#2b6096,#102448 72%);color:#fff;font-family:system-ui,-apple-system,sans-serif}
-main{max-width:850px;margin:auto}.head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}h1{font-size:clamp(22px,5vw,32px);color:#ffe27a;margin:5px 0}.stats,.actions{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#173b72;border:1px solid #6da5d5;border-radius:10px;padding:7px 9px;font-weight:700}button{border:0;border-radius:9px;padding:9px 12px;font-weight:800;background:#ffd34e;color:#27354a}.actions{margin:12px 0}#msg{text-align:center;min-height:25px;color:#fff1b5;font-weight:700}.wrap{background:#0b2143;border:2px solid #6da5d5;border-radius:12px;padding:5px;overflow-x:auto}#board{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;min-width:310px}.tile{aspect-ratio:1;background:#f8f2dc;border:1px solid #b9a66f;border-radius:4px;display:flex;align-items:center;justify-content:center;padding:1px;min-width:0}.tile img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated}.selected{outline:3px solid #ffb900;z-index:2}.hint{outline:3px solid #42e7ff}.gone{animation:pop .2s forwards}@keyframes pop{to{opacity:0;transform:scale(.2) rotate(12deg)}}#fx{position:fixed;inset:0;pointer-events:none}footer{text-align:center;font-size:12px;opacity:.8;margin:10px}
-</style></head><body><main>
-<div class="head"><h1>⚡ Pikachu Classic</h1><div class="stats"><div class="pill">Màn: <span id="lv">1</span></div><div class="pill">Điểm: <span id="sc">0</span></div><div class="pill">Lượt cứu: <span id="life">5</span></div></div></div>
-<div class="actions"><button id="hint">💡 Gợi ý</button><button id="restart">↻ Chơi lại từ màn 1</button></div>
-<div id="msg">Chọn hai hình giống nhau có thể nối bằng tối đa 2 góc nhé!</div>
-<div class="wrap"><div id="board"></div></div><footer>16 cột × 9 hàng · Tự lưu tiến trình · Có thể chơi offline sau khi hình đã được tải và lưu bộ nhớ đệm</footer>
-</main><canvas id="fx"></canvas>
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#172554,#0f766e);color:#fff;font-family:system-ui,-apple-system,sans-serif;min-height:100vh;padding:12px}
+main{max-width:760px;margin:auto}.top{text-align:center}h1{font-size:26px;margin:5px 0}.stats{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin:10px 0;font-weight:700}
+.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}button{font:inherit} .controls button{border:0;border-radius:12px;padding:9px 15px;background:#fbbf24;color:#172554;font-weight:800}
+#msg{min-height:24px;text-align:center;font-size:14px;margin:5px}
+.board{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;background:#0b2545;padding:5px;border-radius:12px;touch-action:manipulation}
+.tile{aspect-ratio:1/1;min-width:0;padding:1px;border:1px solid #93c5fd;border-radius:6px;background:linear-gradient(145deg,#fff,#dbeafe);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile img{width:100%;height:100%;object-fit:contain;image-rendering:auto;pointer-events:none}
+.tile.selected{outline:3px solid #facc15;z-index:2}.tile.hint{outline:3px solid #fb7185;z-index:2}
+.tile.empty{visibility:hidden;background:transparent;border-color:transparent;pointer-events:none}
+@media(max-width:430px){body{padding:7px}.board{gap:2px;padding:3px}.tile{border-radius:4px}h1{font-size:23px}.stats{gap:10px;font-size:14px}}
+#fx{position:fixed;inset:0;pointer-events:none;width:100%;height:100%}
+</style></head>
+<body><main><header class="top"><h1>⚡ Pikachu Classic ⚡</h1><div class="stats"><span>Màn: <b id="level">1</b></span><span>Điểm: <b id="score">0</b></span><span>Lượt cứu: <b id="lives">5</b></span></div></header>
+<div class="controls"><button id="hint">Gợi ý</button><button id="shuffle">Xáo trộn</button><button id="restart">Chơi lại</button></div><div id="msg">Nối 2 Pokémon giống nhau bằng đường đi tối đa 2 góc nhé!</div><section id="board" class="board" aria-label="Bàn chơi Pikachu"></section></main><canvas id="fx"></canvas>
 <script>
-const IDS=[1,4,7,10,13,16,19,21,25,27,29,32,35,37,39,41,43,46,48,50,52,54,56,58,60,63,66,69,72,74,77,79,81,83,84,86,88,90,92,95,98,100,102,104,109,111,113,116,118,120,122,123,127,129,133,137,140,143,147,150,152,155,158,163,165,172,175,179,183,187,190,196];
-const R=9,C=16,KEY='pikachu-classic-save-v5';let board=[],level=1,score=0,lives=5,sel=-1,busy=false;
-const $=x=>document.getElementById(x),el=$('board'),sprite=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
-function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+(()=>{
+const R=9,C=12,N=R*C,KEY='pikachu-classic-save-v6';
+const IDS=[1,4,7,10,13,16,19,25,27,35,37,39,41,43,46,52,54,58,60,63,66,69,74,77,79,83,86,90,94,95,98,104,111,113,116,120,123,125,129,133,137,147,152,155,158,163,167,172,175,179,183,190,196,200,204,215,220,225,228,231,235,239,246,252,255,258,261,270,280,287,293,298,304,307,309,315,320,333,341, spin=0];
+let board=[],level=1,score=0,lives=5,selected=-1,locked=false;
+const el=id=>document.getElementById(id), boardEl=el('board');
+const imgUrl=id=>`https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${id}.png`;
+function shuffle(a){for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function newBoard(){let pool=shuffle([...IDS]).slice(0,N/2);board=shuffle(pool.flatMap(x=>[x,x]));selected=-1;locked=false;render();save()}
+function render(){boardEl.innerHTML='';board.forEach((id,i)=>{let b=document.createElement('button');b.className='tile'+(!id?' empty':'')+(i===selected?' selected':'');b.disabled=!id||locked;b.setAttribute('aria-label',id?'Pokémon':'Ô trống');if(id){let im=document.createElement('img');im.src=imgUrl(id);im.alt='';im.loading='lazy';im.onerror=()=>{im.style.opacity='.25'};b.append(im);b.onclick=()=>tap(i)}boardEl.append(b)});el('level').textContent=level;el('score').textContent=score;el('lives').textContent=lives}
+function path(a,b){if(a===b||!board[a]||board[a]!==board[b])return null;let ar=Math.floor(a/C)+1,ac=a%C+1,br=Math.floor(b/C)+1,bc=b%C+1;let g=Array.from({length:R+2},()=>Array(C+2).fill(0));for(let r=1;r<=R;r++)for(let c=1;c<=C;c++)g[r][c]=board[(r-1)*C+c-1];g[ar][ac]=0;g[br][bc]=0;let q=[[ar,ac,-1,0,[]]],best=Array.from({length:R+2},()=>Array.from({length:C+2},()=>[99,99,99,99]));while(q.length){let [r,c,d,t,p]=q.shift();if(t>2)continue;if(r===br&&c===bc)return [...p,[r,c]];for(let k=0;k<4;k++){let nr=r+([0,1,0,-1][k]),nc=c+([-1,0,1,0][k]);if(nr<0||nr>R+1||nc<0||nc>C+1||g[nr][nc])continue;let nt=t+(d!==-1&&d!==k?1:0);if(nt>2||best[nr][nc][k]<=nt)continue;best[nr][nc][k]=nt;q.push([nr,nc,k,nt,[...p,[r,c]]])}}return null}
+function findMove(){for(let i=0;i<N;i++)if(board[i])for(let j=i+1;j<N;j++)if(path(i,j))return[i,j];return null}
 function save(){try{localStorage.setItem(KEY,JSON.stringify({board,level,score,lives}))}catch(e){}}
-function newBoard(){let a=[];for(let i=0;i<72;i++)a.push(IDS[i%IDS.length],IDS[i%IDS.length]);board=shuffle(a);ensure();save();render()}
-function load(){try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&s.board?.length===144){({board,level,score,lives}=s);return true}}catch(e){}return false}
-function render(){el.innerHTML='';board.forEach((id,i)=>{let b=document.createElement('button');b.className='tile'+(i===sel?' selected':'');if(id){let im=document.createElement('img');im.src=sprite(id);im.alt='';b.append(im)}b.onclick=()=>pick(i);el.append(b)});$('lv').textContent=level;$('sc').textContent=score;$('life').textContent=lives}
-function rc(i){return [Math.floor(i/C)+1,i%C+1]}
-function findPath(a,b){if(a===b||!board[a]||!board[b]||board[a]!==board[b])return null;let [r1,c1]=rc(a),[r2,c2]=rc(b),g=Array.from({length:R+2},()=>Array(C+2).fill(0));for(let r=1;r<=R;r++)for(let c=1;c<=C;c++)g[r][c]=board[(r-1)*C+c-1]?1:0;g[r1][c1]=g[r2][c2]=0;let q=[[r1,c1,-1,0,[[r1,c1]]]],seen={};while(q.length){let [r,c,d,t,p]=q.shift();if(r===r2&&c===c2)return p;for(let k=0;k<4;k++){let nr=r+[1,-1,0,0][k],nc=c+[0,0,1,-1][k],nt=t+(d!==-1&&d!==k);if(nt>2||nr<0||nr>R+1||nc<0||nc>C+1||g[nr][nc])continue;let key=`${nr},${nc},${k}`;if(seen[key]<=nt)continue;seen[key]=nt;q.push([nr,nc,k,nt,p.concat([[nr,nc]])])}}return null}
-function move(){for(let i=0;i<144;i++)if(board[i])for(let j=i+1;j<144;j++)if(board[j]&&findPath(i,j))return [i,j];return null}
-function ensure(){if(board.some(Boolean)&&!move()){let a=shuffle(board.filter(Boolean));board=Array(144).fill(0);a.forEach((v,i)=>board[i]=v);ensure()}}
-function pathEffect(p){let cv=$('fx'),ctx=cv.getContext('2d'),d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.scale(d,d);let r=el.getBoundingClientRect();ctx.strokeStyle='#ffbf16';ctx.lineWidth=4;ctx.shadowColor='#fff';ctx.shadowBlur=8;ctx.beginPath();p.forEach(([y,x],i)=>{let px=r.left+(x-.5)*r.width/C,py=r.top+(y-.5)*r.height/R;i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.stroke();setTimeout(()=>ctx.clearRect(0,0,innerWidth,innerHeight),250)}
-function pick(i){if(busy||!board[i])return;if(sel<0){sel=i;render();return}if(sel===i){sel=-1;render();return}let a=sel,p=findPath(a,i);if(!p){sel=i;render();$('msg').textContent='Chưa nối được hai hình này, bạn thử cặp khác nhé!';return}busy=true;pathEffect(p);el.children[a].classList.add('gone');el.children[i].classList.add('gone');setTimeout(()=>{board[a]=board[i]=0;score+=10;sel=-1;busy=false;if(board.every(x=>!x)){level++;lives+=2;$('msg').textContent='🎉 Qua màn! Bạn được cộng 2 lượt cứu trợ.';newBoard();return}if(!move()){if(lives<=0){busy=true;$('msg').textContent='Bạn đã thua! Nhấn Chơi lại để bắt đầu từ màn 1.';save();return}lives--;ensure();$('msg').textContent='🔀 Không còn cặp nối được: đã tự xáo trộn và trừ 1 lượt cứu trợ.'}else $('msg').textContent='Nối thành công!';save();render();},230)}
-function stuck(){if(lives<=0){busy=true;$('msg').textContent='Bạn đã thua! Nhấn Chơi lại để bắt đầu từ màn 1.';save();return}lives--;let a=shuffle(board.filter(Boolean));board=Array(144).fill(0);a.forEach((v,i)=>board[i]=v);ensure();save();render();$('msg').textContent='🔀 Không còn cặp nối được: đã tự xáo trộn và trừ 1 lượt cứu trợ.'}
-function restart(){busy=false;level=1;score=0;lives=5;sel=-1;newBoard();$('msg').textContent='Bắt đầu lại từ màn 1!'}
-$('hint').onclick=()=>{let p=move();if(!p)return;render();p.forEach(i=>el.children[i].classList.add('hint'));setTimeout(()=>p.forEach(i=>el.children[i]?.classList.remove('hint')),900)};
-$('restart').onclick=restart;
-if(!load())newBoard();else{render();if(!move())stuck()}
-if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+function stuck(){if(!findMove()){if(lives<=0){locked=true;el('msg').textContent='Hết lượt cứu! Bấm Chơi lại để bắt đầu từ màn 1.';save();render();return}lives--;let vals=shuffle(board.filter(Boolean));board=Array(N).fill(0);let k=0;for(let i=0;i<N;i++)if(vals[k]!==undefined)board[i]=vals[k++];el('msg').textContent='Không còn cặp nối được — đã tự xáo trộn, mất 1 lượt cứu!';if(!findMove())stuck()}save();render()}
+function tap(i){if(locked||!board[i])return;if(selected<0){selected=i;render();return}if(selected===i){selected=-1;render();return}let p=path(selected,i);if(p){let a=selected,b=i;board[a]=board[b]=0;score+=10;selected=-1;el('msg').textContent='Ghép đúng! +10 điểm';if(board.every(x=>!x)){level++;lives+=2;el('msg').textContent=`Qua màn ${level-1}! +2 lượt cứu`;newBoard();return}stuck();}else{selected=i;el('msg').textContent='Chưa nối được, thử cặp khác nhé!';render()}}
+function restart(){level=1;score=0;lives=5;locked=false;el('msg').textContent='Bắt đầu lại từ màn 1!';newBoard()}
+el('hint').onclick=()=>{let m=findMove();if(!m){stuck();return}selected=m[0];render();boardEl.children[m[1]].classList.add('hint');setTimeout(()=>{if(boardEl.children[m[1]])boardEl.children[m[1]].classList.remove('hint')},900);el('msg').textContent='Gợi ý: chọn hai hình đang sáng viền.'};
+el('shuffle').onclick=()=>{let vals=shuffle(board.filter(Boolean));board=Array(N).fill(0);let k=0;for(let i=0;i<N;i++)if(board[i]===0&&k<vals.length)board[i]=vals[k++];selected=-1;stuck();el('msg').textContent='Đã xáo trộn bàn chơi.'};
+el('restart').onclick=restart;
+try{let s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.board)&&s.board.length===N){board=s.board;level=s.level||1;score=s.score||0;lives=s.lives??5;render();if(!findMove())stuck()}else newBoard()}catch(e){newBoard()}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+})();
 </script></body></html>
