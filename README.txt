@@ -1,18 +1,12 @@
-PIKACHU CLASSIC — BẢN 12 CỘT × 9 HÀNG
+PIKACHU CLASSIC — BẢN SỬA LỖI 12 × 9
 
-Cài/cập nhật trên GitHub Pages:
-1. Giải nén ZIP trên máy tính.
-2. Mở repository pikachu-classic trên GitHub.
-3. Chọn Add file → Upload files.
-4. Tải lên các file bên trong thư mục (index.html, manifest.json, icon.svg, sw.js, README.txt), không tải nguyên file ZIP.
-5. Chọn Commit changes. Đường dẫn GitHub Pages cũ vẫn giữ nguyên.
+Sửa lỗi 2 ô trống lúc bắt đầu: loại bỏ giá trị ID 0 khỏi danh sách Pokémon; kiểm tra dữ liệu lưu cũ và chỉ khôi phục bàn hợp lệ đủ 108 ô.
+- Bàn mới luôn tạo 54 cặp / 108 hình.
+- Ghép đúng mới làm hai ô biến mất.
+- Bấm nút “Xáo trộn” sẽ trừ 1 lượt cứu.
+- Nếu không còn nước đi, game tự xáo trộn và trừ 1 lượt cứu.
+- Bắt đầu 5 lượt cứu; qua màn +2; Chơi lại về màn 1.
+- Lưu tiến trình trên thiết bị.
 
-Bàn chơi: 12 cột × 9 hàng (108 ô), hình Pokémon tải từ PokeAPI.
-Cách chơi: nối hai hình giống nhau với tối đa 2 góc rẽ. Ghép đúng không mất lượt cứu. Khi không còn nước đi, game tự xáo trộn và trừ 1 lượt cứu. Bắt đầu có 5 lượt; qua màn được +2. Chơi lại luôn về màn 1. Tiến trình được lưu trên thiết bị.
-
-LƯU Ý OFFLINE:
-- Mở game khi có mạng và đợi hình Pokémon tải xong trước khi thử chế độ máy bay.
-- Hình được tải từ raw.githubusercontent.com và lưu cache khi trình duyệt cho phép. Bản này không nhúng sẵn toàn bộ hình vào ZIP.
-- iOS có thể tự dọn cache; vì vậy không thể bảo đảm hoạt động offline vĩnh viễn nếu dữ liệu bị hệ thống xóa.
-- GitHub Pages cần HTTPS để PWA/service worker hoạt động. ZIP là mã nguồn để đăng web, không phải file IPA.
-- Xóa dữ liệu website có thể làm mất tiến trình đã lưu.
+Cập nhật: giải nén ZIP, tải các file bên trong lên repository GitHub Pages cũ và Commit changes. Link game không đổi.
+Offline: mở game online và đợi hình tải/cache trước khi thử mất mạng. Sprite tải từ raw.githubusercontent.com, không nhúng toàn bộ vào ZIP; iOS có thể dọn cache. ZIP là mã nguồn web, không phải IPA.
